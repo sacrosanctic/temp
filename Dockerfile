@@ -5,11 +5,10 @@ FROM ghcr.io/pnpm/pnpm:11 AS build
 
 WORKDIR /workbench
 COPY package.json pnpm-lock.yaml ./
-# Didn't use `pnpm ci`. Instead we want to skip the `prepare` script since it needs vite.config.ts, which is copied later.
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile --ignore-scripts
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm ci
 
 COPY . .
-RUN pnpm run prepare && pnpm run build
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm run build
 
 # -----
 # Stage 2: Production
