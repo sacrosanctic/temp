@@ -1,6 +1,7 @@
 { ... }: {
 
-  flake.nixosModules.azure-disk-config = { lib, ... }: {
+  # /dev/sda — virtio-scsi is how the disk surfaces on Hetzner Cloud
+  flake.nixosModules.hetzner-disk-config = { lib, ... }: {
     disko.devices = {
       disk.disk1 = {
         device = lib.mkDefault "/dev/sda";

@@ -1,10 +1,10 @@
 { self, inputs, ... }: {
-  flake.nixosConfigurations.azure = inputs.nixpkgs.lib.nixosSystem {
+  flake.nixosConfigurations.hetzner = inputs.nixpkgs.lib.nixosSystem {
     modules = [
       inputs.disko.nixosModules.disko
       self.nixosModules.base
       self.nixosModules.cron
-      self.nixosModules.azure
+      self.nixosModules.hetzner
       ../config.nix
     ];
   };

@@ -34,7 +34,7 @@
         services.openssh.enable = true;
         networking.firewall.enable = true;
 
-        # for low ram: 2GB zram (capped), ~230% covers 2GB on the 895Mi host
+        # 2GB zram (capped): swap headroom for docker builds on small VMs
         zramSwap = {
           enable = true;
           algorithm = "zstd";

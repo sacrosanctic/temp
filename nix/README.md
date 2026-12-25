@@ -3,7 +3,7 @@
 The NixOS configuration for the deployment host.
 
 ```sh
-sudo nixos-rebuild switch --flake .#azure
+sudo nixos-rebuild switch --flake .#hetzner
 ```
 
 ## Layout
@@ -11,19 +11,19 @@ sudo nixos-rebuild switch --flake .#azure
 - `nix/config.nix` — host values only: `user.name`, `user.sshPublicKeys`.
 - `nix/modules/base.nix` — host config: hostname, users, sudo, timezone, nix settings, openssh/firewall enables, docker, system packages. Declares `user.name` and `user.sshPublicKeys` options consumed from `nix/config.nix`.
 - `nix/modules/cron.nix` — per-minute check runner for the app in `~/app`.
-- `nix/modules/azure/` — platform modifier:
-  - `default.nix` — Hyper-V guest, serial console, grub, hosts platform, and the upstream `azure-common` import.
+- `nix/modules/hetzner/` — platform modifier (Hetzner Cloud, e.g. CX23):
+  - `default.nix` — QEMU/KVM guest (virtio, guest agent, growPartition), grub EFI removable, hosts platform.
   - `disk-config.nix` — disko layout; install-time truth only, inert on `switch`.
 
-## First install (VM is not NixOS yet)
+## First install (server is not NixOS yet)
+
+Boot into the Rescue system (Linux64) from the Hetzner console, then:
 
 ```sh
 nix run github:nix-community/nixos-anywhere -- \
-  --flake .#azure \
-  # needed if missing hardware section
-  # --generate-hardware-config nixos-generate-config ./hardware-configuration.nix \
-  --target-host root@<ip/domain> \
-  -i ./key.pem
+  --flake .#hetzner \
+  --kexec "https://github.com/nix-community/nixos-anywhere/releases/latest/download/nixos-kexec-installer-noninteractive-x86_64-linux.tar.gz" \
+  --target-host root@<ip/domain>
 ```
 
 Confirm deployment is successful
@@ -34,12 +34,6 @@ ssh root@<ip/domain> '
   systemctl is-system-running   # expect: running (degraded => check systemctl --failed)
   nixos-rebuild list-generations | head -n 5
 '
-```
-
-Delete temp keys
-
-```sh
-rm ./key.pem
 ```
 
 setup app
@@ -71,6 +65,6 @@ Notes:
 
 ```sh
 sudo nixos-rebuild switch \
-  --flake .#azure
+  --flake .#hetzner \
   --target-host root@<ip/domain>
 ```
