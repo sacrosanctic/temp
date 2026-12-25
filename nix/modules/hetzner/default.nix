@@ -8,8 +8,11 @@
         # qemu-guest: virtio_* initrd modules, qemu-guest-agent, growPartition,
         # serial console — Hetzner Cloud VMs are standard QEMU/KVM guests
         # https://github.com/NixOS/nixpkgs/blob/nixos-25.05/nixos/modules/virtualisation/qemu-guest.nix
-        (modulesPath + "/virtualisation/qemu-guest.nix")
+        (modulesPath + "/profiles/qemu-guest.nix")
       ];
+
+      # grow the root LV partition on boot if the disk was enlarged
+      boot.growPartition = true;
 
       # hardware
       nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
