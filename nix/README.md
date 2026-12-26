@@ -22,7 +22,6 @@ Boot into the Rescue system (Linux64) from the Hetzner console, then:
 ```sh
 nix run github:nix-community/nixos-anywhere -- \
   --flake .#hetzner \
-  --kexec "https://github.com/nix-community/nixos-anywhere/releases/latest/download/nixos-kexec-installer-noninteractive-x86_64-linux.tar.gz" \
   --target-host root@<ip/domain>
 ```
 
@@ -69,11 +68,13 @@ sudo nixos-rebuild switch \
   --target-host root@<ip/domain>
 ```
 
+Quick recap of first install + app setup:
+
 ```sh
 nix run github:nix-community/nixos-anywhere -- --flake .#hetzner root@<ip>
 
 ssh <ip>
 git clone https://github.com/sacrosanctic/temp.git app
-cd app
-sh ./scripts/ci.sh
 ```
+
+No need to run `scripts/ci.sh`, `cron` will run `/home/sw/app/scripts/ci.sh` every minute

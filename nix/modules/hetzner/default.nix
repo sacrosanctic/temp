@@ -11,15 +11,12 @@
         (modulesPath + "/profiles/qemu-guest.nix")
       ];
 
-      # grow the root LV partition on boot if the disk was enlarged
-      boot.growPartition = true;
 
       # hardware
       nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 
       # EFI-capable grub installed at the removable path — Hetzner Cloud boots UEFI
       boot.loader.grub = {
-        # no need to set devices, disko will add all devices that have a EF02 partition to the list already
         efiSupport = true;
         efiInstallAsRemovable = true;
       };
