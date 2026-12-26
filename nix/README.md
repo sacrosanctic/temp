@@ -49,7 +49,7 @@ ssh <user>@<ip/domain> '
   # git clone git@github.com:<org>/<repo>.git ~/app
 
   export DESEC_TOKEN=<desec token>
-  ~/app/scripts/dns.sh <domain> <ip/domain>
+  ~/app/scripts/dns.sh <domain> <ip>
 
   test -x ~/app/scripts/ci.sh
   git -C ~/app status -sb
