@@ -3,30 +3,30 @@
 The NixOS configuration for the deployment host.
 
 ```sh
-sudo nixos-rebuild switch --flake .#vps --target-host <ip/domain>
+sudo nixos-rebuild switch --flake .#vps --target-host test.sparkplus.app
 ```
-
-## Layout
-
-- `nix/config.nix` — host values only: `user.name`, `user.sshPublicKeys`, `vps.diskDevice`.
-- `nix/modules/base.nix` — host config: hostname, users, sudo, timezone, nix settings, openssh/firewall enables, docker, system packages. Declares `user.name` and `user.sshPublicKeys` options consumed from `nix/config.nix`.
-- `nix/modules/cron.nix` — per-minute check runner for the app in `~/app`.
-- `nix/modules/vps/` — platform modifier (QEMU/KVM VPS):
-  - `default.nix` — QEMU/KVM guest (virtio, guest agent, growPartition), grub EFI removable, hosts platform.
-  - `disk-config.nix` — disko layout; install-time truth only, inert on `switch`.
 
 ## First install (server is not NixOS yet)
 
 setup vps:
 ```sh
+hcloud server create \
+# --name my-server \
+--type cpx02 \
+--image debian-13 \
+--location sin
+```
+
+setup vps:
+```sh
 nix run github:nix-community/nixos-anywhere -- \
   --flake .#vps \
-  --target-host root@<ip/domain>
+  --target-host root@test.sparkplus.app
 ```
 
 setup app:
 ```sh
-ssh <ip/domain> '
+ssh test.sparkplus.app '
   git clone https://github.com/sacrosanctic/temp.git ~/app
 
   # future private repo over SSH:
@@ -55,7 +55,7 @@ before installing.
 ### Verify install
 
 ```sh
-ssh root@<ip/domain> '
+ssh root@test.sparkplus.app '
   hostname                      # expect: nixos
   systemctl is-system-running   # expect: running (degraded => check systemctl --failed)
   nixos-rebuild list-generations | head -n 5
@@ -83,5 +83,5 @@ to `~/cron/output.log` and nothing deploys.
 ```sh
 sudo nixos-rebuild switch \
   --flake .#vps \
-  --target-host root@<ip/domain>
+  --target-host root@test.sparkplus.app
 ```
