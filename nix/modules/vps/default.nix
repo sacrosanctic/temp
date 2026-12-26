@@ -4,7 +4,6 @@
     {
       options.vps.diskDevice = lib.mkOption {
         type = lib.types.str;
-        default = "/dev/sda";
         description = "Disk device the installer partitions (check lsblk in the rescue system)";
       };
 

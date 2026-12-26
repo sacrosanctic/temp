@@ -1,14 +1,13 @@
 { ... }: {
 
-  # /dev/sda — virtio-scsi is how the disk surfaces on QEMU/KVM VPSes
-  # (overridable via vps.diskDevice in nix/config.nix if the disk surfaces
-  # as /dev/vda instead)
+  # disk device is a host value — set vps.diskDevice in nix/config.nix if
+  # the disk surfaces as /dev/vda instead of /dev/sda
   # no swap partition — for VMs with enough RAM that the on-target build
   # during nixos-anywhere won't OOM (zram in base.nix still provides headroom)
-  flake.nixosModules.vps-disk-config = { lib, config, ... }: {
+  flake.nixosModules.vps-disk-config = { config, ... }: {
     disko.devices = {
       disk.main = {
-        device = lib.mkDefault config.vps.diskDevice;
+        device = config.vps.diskDevice;
         type = "disk";
         content = {
           type = "gpt";
