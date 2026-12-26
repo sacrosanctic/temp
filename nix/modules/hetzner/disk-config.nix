@@ -1,8 +1,8 @@
 { ... }: {
 
   # /dev/sda — virtio-scsi is how the disk surfaces on Hetzner Cloud
-  # swap partition exists so the on-target build during nixos-anywhere
-  # doesn't OOM on small-RAM VMs (disko swapons during its mount phase)
+  # no swap partition — for VMs with enough RAM that the on-target build
+  # during nixos-anywhere won't OOM (zram in base.nix still provides headroom)
   flake.nixosModules.hetzner-disk-config = { lib, ... }: {
     disko.devices = {
       disk.main = {
@@ -22,20 +22,12 @@
               };
             };
             root = {
-              # leave 2GB at the end of the disk for the swap partition
-              end = "-2G";
+              # entire disk after the ESP — no swap tail reserved
+              size = "100%";
               content = {
                 type = "filesystem";
                 format = "ext4";
                 mountpoint = "/";
-              };
-            };
-            swap = {
-              size = "100%";
-              content = {
-                type = "swap";
-                # zram (priority 100 in base.nix) absorbs first, disk is overflow
-                priority = 10;
               };
             };
           };

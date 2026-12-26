@@ -4,6 +4,7 @@
     {
       imports = [
         self.nixosModules.hetzner-disk-config
+        # self.nixosModules.hetzner-disk-config-with-swap
 
         # qemu-guest: virtio_* initrd modules, qemu-guest-agent, growPartition,
         # serial console — Hetzner Cloud VMs are standard QEMU/KVM guests
