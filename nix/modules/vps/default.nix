@@ -23,6 +23,9 @@
 
       # EFI-capable grub installed at the removable path — the VPS boots UEFI
       boot.loader.grub = {
+        # nodev = no BIOS install; the GPT layout has no BIOS Boot partition
+        # and the firmware is UEFI anyway
+        # devices = [ "nodev" ];
         efiSupport = true;
         efiInstallAsRemovable = true;
       };
