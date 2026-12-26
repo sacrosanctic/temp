@@ -41,11 +41,6 @@ ssh root@<ip/domain> '
 
 ### Set up the app
 
-`nix/modules/cron.nix` + `nix/modules/run.sh` run `~/app/scripts/ci.sh`
-every minute as `user.name` from `nix/config.nix` (e.g. `/home/sw/app`).
-Without this checkout cron only logs `warn: ... missing, skipping`
-to `~/cron/output.log` and nothing deploys.
-
 ```sh
 ssh <user>@<ip/domain> '
   git clone https://github.com/sacrosanctic/temp.git ~/app
@@ -53,10 +48,18 @@ ssh <user>@<ip/domain> '
   # future private repo over SSH:
   # git clone git@github.com:<org>/<repo>.git ~/app
 
+  export DESEC_TOKEN=<desec token>
+  ~/app/scripts/dns.sh <domain> <ip/domain>
+
   test -x ~/app/scripts/ci.sh
   git -C ~/app status -sb
 '
 ```
+
+`nix/modules/cron.nix` + `nix/modules/run.sh` run `~/app/scripts/ci.sh`
+every minute as `user.name` from `nix/config.nix` (e.g. `/home/sw/app`).
+Without this checkout cron only logs `warn: ... missing, skipping`
+to `~/cron/output.log` and nothing deploys.
 
 ### App checkout notes
 
