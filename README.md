@@ -1,42 +1,37 @@
 # sv
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
-
-## Creating a project
-
-If you're seeing this, you've probably already done this step. Congrats!
-
-```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-pnpm dlx sv@0.17.0 create --template demo --types ts --add prettier eslint sveltekit-adapter="adapter:node" --install pnpm .
-```
+A SvelteKit demo app powered by [`sv`](https://github.com/sveltejs/cli), served by a Node server in Docker behind Caddy.
 
 ## Developing
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
 ```sh
-npm run dev
+pnpm install
+pnpm dev
 
 # or start the server and open the app in a new browser tab
-npm run dev -- --open
+pnpm dev -- --open
 ```
 
 ## Building
 
-To create a production version of your app:
-
 ```sh
-npm run build
+pnpm build
+
+# preview the production build
+pnpm preview
 ```
 
-You can preview the production build with `npm run preview`.
+## Code quality
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+```sh
+pnpm lint    # prettier --check + eslint
+pnpm format  # prettier --write
+pnpm check   # svelte-check
+```
+
+## Deployment
+
+The host is NixOS, provisioned from the flake in [`nix/`](./nix/README.md).
+Cron runs `scripts/ci.sh` every minute; on new commits it calls
+`scripts/deploy.sh`, which builds the container, swaps it in behind a health
+check, rolls back on failure, and reloads Caddy.

@@ -25,7 +25,11 @@ nix run github:nix-community/nixos-anywhere -- \
   --target-host root@<ip/domain>
 ```
 
-Confirm deployment is successful
+From the rescue system, `lsblk` should show the disk as `/dev/sda`. If it
+surfaces as `/dev/vda` instead, update `device` in
+`nix/modules/hetzner/disk-config.nix` before installing.
+
+### Verify install
 
 ```sh
 ssh root@<ip/domain> '
@@ -35,7 +39,7 @@ ssh root@<ip/domain> '
 '
 ```
 
-setup app
+### Set up the app
 
 `nix/modules/cron.nix` + `nix/modules/run.sh` run `~/app/scripts/ci.sh`
 every minute as `user.name` from `nix/config.nix` (e.g. `/home/sw/app`).
@@ -44,15 +48,17 @@ to `~/cron/output.log` and nothing deploys.
 
 ```sh
 ssh <user>@<ip/domain> '
-  git clone <repo-url> ~/app
+  git clone https://github.com/sacrosanctic/temp.git ~/app
+
   # future private repo over SSH:
   # git clone git@github.com:<org>/<repo>.git ~/app
+
   test -x ~/app/scripts/ci.sh
   git -C ~/app status -sb
 '
 ```
 
-Notes:
+### App checkout notes
 
 - Clone as `<user>`, not `root`, at exactly `~/app` (`/home/<user>/app`).
 - A plain clone is enough — `scripts/ci.sh` relies on `@{u}` upstream
@@ -67,14 +73,3 @@ sudo nixos-rebuild switch \
   --flake .#hetzner \
   --target-host root@<ip/domain>
 ```
-
-Quick recap of first install + app setup:
-
-```sh
-nix run github:nix-community/nixos-anywhere -- --flake .#hetzner root@<ip>
-
-ssh <ip>
-git clone https://github.com/sacrosanctic/temp.git app
-```
-
-No need to run `scripts/ci.sh`, `cron` will run `/home/sw/app/scripts/ci.sh` every minute
