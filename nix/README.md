@@ -3,7 +3,7 @@
 The NixOS configuration for the deployment host.
 
 ```sh
-sudo nixos-rebuild switch --flake .#hetzner
+sudo nixos-rebuild switch --flake .#hetzner --target-host <ip/domain>
 ```
 
 ## Layout
@@ -26,7 +26,7 @@ nix run github:nix-community/nixos-anywhere -- \
 
 setup app:
 ```sh
-ssh <user>@<ip/domain> '
+ssh <ip/domain> '
   git clone https://github.com/sacrosanctic/temp.git ~/app
 
   # future private repo over SSH:
@@ -34,6 +34,17 @@ ssh <user>@<ip/domain> '
 
   test -x ~/app/scripts/ci.sh
   git -C ~/app status -sb
+'
+```
+
+if you OOM during nixos-anywhere, add swap:
+```sh
+ssh root@<ip-or-domain> '
+  fallocate -l 2G /swapfile &&
+  chmod 600 /swapfile &&
+  mkswap /swapfile &&
+  swapon /swapfile &&
+  free -h
 '
 ```
 
