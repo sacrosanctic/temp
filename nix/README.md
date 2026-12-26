@@ -68,3 +68,12 @@ sudo nixos-rebuild switch \
   --flake .#hetzner \
   --target-host root@<ip/domain>
 ```
+
+```sh
+nix run github:nix-community/nixos-anywhere -- --flake .#hetzner root@<ip>
+
+ssh <ip>
+git clone https://github.com/sacrosanctic/temp.git app
+cd app
+sh ./scripts/ci.sh
+```
