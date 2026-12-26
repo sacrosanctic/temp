@@ -33,6 +33,7 @@
         security.sudo.wheelNeedsPassword = false;
         services.openssh.enable = true;
         networking.firewall.enable = true;
+        networking.firewall.allowedTCPPORTS = [ 80 443 ];
 
         # 2GB zram (capped): swap headroom for docker builds on small VMs
         zramSwap = {
