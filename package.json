@@ -16,7 +16,7 @@
 		}
 	},
 	"scripts": {
-		"rebuild-host": "sudo nixos-rebuild switch --flake .#hetzner --target-host sparkplus.app",
+		"rebuild-host": "sudo nixos-rebuild switch --flake .#vps --target-host sparkplus.app",
 		"dev": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview",

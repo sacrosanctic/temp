@@ -3,7 +3,7 @@
 The NixOS configuration for the deployment host.
 
 ```sh
-sudo nixos-rebuild switch --flake .#hetzner --target-host <ip/domain>
+sudo nixos-rebuild switch --flake .#vps --target-host <ip/domain>
 ```
 
 ## Layout
@@ -11,7 +11,7 @@ sudo nixos-rebuild switch --flake .#hetzner --target-host <ip/domain>
 - `nix/config.nix` — host values only: `user.name`, `user.sshPublicKeys`.
 - `nix/modules/base.nix` — host config: hostname, users, sudo, timezone, nix settings, openssh/firewall enables, docker, system packages. Declares `user.name` and `user.sshPublicKeys` options consumed from `nix/config.nix`.
 - `nix/modules/cron.nix` — per-minute check runner for the app in `~/app`.
-- `nix/modules/hetzner/` — platform modifier (Hetzner Cloud, e.g. CX23):
+- `nix/modules/vps/` — platform modifier (QEMU/KVM VPS):
   - `default.nix` — QEMU/KVM guest (virtio, guest agent, growPartition), grub EFI removable, hosts platform.
   - `disk-config.nix` — disko layout; install-time truth only, inert on `switch`.
 
@@ -20,7 +20,7 @@ sudo nixos-rebuild switch --flake .#hetzner --target-host <ip/domain>
 setup vps:
 ```sh
 nix run github:nix-community/nixos-anywhere -- \
-  --flake .#hetzner \
+  --flake .#vps \
   --target-host root@<ip/domain>
 ```
 
@@ -50,7 +50,7 @@ ssh root@<ip-or-domain> '
 
 From the rescue system, `lsblk` should show the disk as `/dev/sda`. If it
 surfaces as `/dev/vda` instead, update `device` in
-`nix/modules/hetzner/disk-config.nix` before installing.
+`nix/modules/vps/disk-config.nix` before installing.
 
 ### Verify install
 
@@ -82,6 +82,6 @@ to `~/cron/output.log` and nothing deploys.
 
 ```sh
 sudo nixos-rebuild switch \
-  --flake .#hetzner \
+  --flake .#vps \
   --target-host root@<ip/domain>
 ```

@@ -1,9 +1,9 @@
 { ... }: {
 
-  # /dev/sda — virtio-scsi is how the disk surfaces on Hetzner Cloud
+  # /dev/sda — virtio-scsi is how the disk surfaces on QEMU/KVM VPSes
   # swap partition exists so the on-target build during nixos-anywhere
   # doesn't OOM on small-RAM VMs (disko swapons during its mount phase)
-  flake.nixosModules.hetzner-disk-config-with-swap = { lib, ... }: {
+  flake.nixosModules.vps-disk-config-with-swap = { lib, ... }: {
     disko.devices = {
       disk.main = {
         device = lib.mkDefault "/dev/sda";

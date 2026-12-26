@@ -1,13 +1,13 @@
 { self, ... }: {
-  flake.nixosModules.hetzner =
+  flake.nixosModules.vps =
     { lib, modulesPath, ... }:
     {
       imports = [
-        self.nixosModules.hetzner-disk-config
-        # self.nixosModules.hetzner-disk-config-with-swap
+        self.nixosModules.vps-disk-config
+        # self.nixosModules.vps-disk-config-with-swap
 
         # qemu-guest: virtio_* initrd modules, qemu-guest-agent, growPartition,
-        # serial console — Hetzner Cloud VMs are standard QEMU/KVM guests
+        # serial console — VPSes are standard QEMU/KVM guests
         # https://github.com/NixOS/nixpkgs/blob/nixos-25.05/nixos/modules/virtualisation/qemu-guest.nix
         (modulesPath + "/profiles/qemu-guest.nix")
       ];
@@ -16,7 +16,7 @@
       # hardware
       nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 
-      # EFI-capable grub installed at the removable path — Hetzner Cloud boots UEFI
+      # EFI-capable grub installed at the removable path — the VPS boots UEFI
       boot.loader.grub = {
         efiSupport = true;
         efiInstallAsRemovable = true;
