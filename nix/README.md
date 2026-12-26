@@ -8,7 +8,7 @@ sudo nixos-rebuild switch --flake .#vps --target-host <ip/domain>
 
 ## Layout
 
-- `nix/config.nix` — host values only: `user.name`, `user.sshPublicKeys`.
+- `nix/config.nix` — host values only: `user.name`, `user.sshPublicKeys`, `vps.diskDevice`.
 - `nix/modules/base.nix` — host config: hostname, users, sudo, timezone, nix settings, openssh/firewall enables, docker, system packages. Declares `user.name` and `user.sshPublicKeys` options consumed from `nix/config.nix`.
 - `nix/modules/cron.nix` — per-minute check runner for the app in `~/app`.
 - `nix/modules/vps/` — platform modifier (QEMU/KVM VPS):
@@ -49,8 +49,8 @@ ssh root@<ip-or-domain> '
 ```
 
 From the rescue system, `lsblk` should show the disk as `/dev/sda`. If it
-surfaces as `/dev/vda` instead, update `device` in
-`nix/modules/vps/disk-config.nix` before installing.
+surfaces as `/dev/vda` instead, set `vps.diskDevice` in `nix/config.nix`
+before installing.
 
 ### Verify install
 
