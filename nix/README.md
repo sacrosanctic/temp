@@ -17,12 +17,24 @@ sudo nixos-rebuild switch --flake .#hetzner
 
 ## First install (server is not NixOS yet)
 
-Boot into the Rescue system (Linux64) from the Hetzner console, then:
-
+setup vps:
 ```sh
 nix run github:nix-community/nixos-anywhere -- \
   --flake .#hetzner \
   --target-host root@<ip/domain>
+```
+
+setup app:
+```sh
+ssh <user>@<ip/domain> '
+  git clone https://github.com/sacrosanctic/temp.git ~/app
+
+  # future private repo over SSH:
+  # git clone git@github.com:<org>/<repo>.git ~/app
+
+  test -x ~/app/scripts/ci.sh
+  git -C ~/app status -sb
+'
 ```
 
 From the rescue system, `lsblk` should show the disk as `/dev/sda`. If it
@@ -41,20 +53,6 @@ ssh root@<ip/domain> '
 
 ### Set up the app
 
-```sh
-ssh <user>@<ip/domain> '
-  git clone https://github.com/sacrosanctic/temp.git ~/app
-
-  # future private repo over SSH:
-  # git clone git@github.com:<org>/<repo>.git ~/app
-
-  export DESEC_TOKEN=<desec token>
-  ~/app/scripts/dns.sh <domain> <ip>
-
-  test -x ~/app/scripts/ci.sh
-  git -C ~/app status -sb
-'
-```
 
 `nix/modules/cron.nix` + `nix/modules/run.sh` run `~/app/scripts/ci.sh`
 every minute as `user.name` from `nix/config.nix` (e.g. `/home/sw/app`).
